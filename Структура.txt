@@ -1,0 +1,14 @@
+anti-trajectory-lab2/
+├── app/
+│   ├── __init__.py
+│   ├── source.py          # блок приёма данных (матмодель сигнала)
+│   ├── buffer.py          # кольцевой буфер
+│   ├── sampler.py         # блок дискретизации по частоте
+│   ├── preprocessor.py    # EMA и FIR
+│   └── main.py            # точка входа, БД, CSV, графики
+├── requirements.txt
+├── README.md
+└── .gitignore
+
+
+
