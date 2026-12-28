@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Метрики защиты и хранения данных (ЛР №4)</title>
+<style>
+  body { font-family:'Segoe UI',Arial,sans-serif; background:#fff; margin:26px; color:#111827; }
+  h2 { font-size:20px; color:#2e1065; margin-bottom:4px; }
+  .sub { font-size:13px; color:#4b5563; margin-bottom:14px; }
+  table { border-collapse:collapse; width:860px; font-size:14px; }
+  th { background:#ddd6fe; color:#2e1065; border:1px solid #c4b5fd; padding:8px 12px; }
+  td { border:1px solid #c4b5fd; padding:7px 12px; font-family:'Consolas','Courier New',monospace; }
+  tr:nth-child(even) td { background:#faf5ff; }
+</style>
+</head>
+<body>
+  <h2>Сводная таблица метрик защиты и хранения данных (ЛР №4)</h2>
+  <div class="sub">Платформа «Анти-траектория», СУБД SQLite3 (WAL), шифрование Fernet/PBKDF2, хеш-цепочка аудита</div>
+  <table>
+    <thead><tr><th>Параметр / проверка</th><th>Результат</th></tr></thead>
+    <tbody><tr><td style='text-align:left'>СУБД и режим журнала</td><td>SQLite3, journal_mode=wal</td></tr>
+<tr><td style='text-align:left'>Внешние ключи (PRAGMA foreign_keys)</td><td>True</td></tr>
+<tr><td style='text-align:left'>Криптографический бэкенд</td><td>Fernet(AES-128-CBC+HMAC)</td></tr>
+<tr><td style='text-align:left'>Пароли</td><td>PBKDF2-HMAC-SHA256, 120 000 итераций, 16-байт соль</td></tr>
+<tr><td style='text-align:left'>Шифрование полей (PII/TOTP/API-ключи/комментарии)</td><td>AES-128-CBC + HMAC-SHA256 (Fernet)</td></tr>
+<tr><td style='text-align:left'>Целостность audit_log (хеш-цепочка)</td><td>valid=True (проверено записей: 10)</td></tr>
+<tr><td style='text-align:left'>Обнаружение подделки audit_log</td><td>обнаружено на записи id=6</td></tr>
+<tr><td style='text-align:left'>Парольная проверка (verify_password)</td><td>True=True мс</td></tr>
+<tr><td style='text-align:left'>Накладные расходы Fernet (шифр.+дешифр. 1000 полей)</td><td>12.70 мс (~12.7 мкс/операцию)</td></tr>
+<tr><td style='text-align:left'>Объём БД (lab4_security.db)</td><td>2916.0 КБ</td></tr>
+<tr><td style='text-align:left'>Сжатие эмбеддингов (float32 → float32_zlib)</td><td>2.0 КБ → 2.0 КБ (экономия -2.1 %)</td></tr>
+<tr><td style='text-align:left'>Ускорение индексированного запроса (tasks)</td><td>full scan 0.76 мс → index 0.00 мс (x218.4)</td></tr>
+<tr><td style='text-align:left'>Многопоточный тест (4 писателя + 2 читателя)</td><td>ошибок locked=0, успешных операций=480</td></tr>
+<tr><td style='text-align:left'>Шифрованный бэкап</td><td>лабораторный бэкап создан и успешно расшифрован</td></tr></tbody>
+  </table>
+</body>
+</html>
